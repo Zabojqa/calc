@@ -10,7 +10,11 @@ case $op in
     +) result=$((num1 + num2)) ;;
     -) result=$((num1 - num2)) ;;
     \*) result=$((num1 * num2)) ;;
-    /) result=$((num1 / num2)) ;;
+    /) if [ "$num2" -eq 0 ]; then
+          echo "UNCORRENT VALUE"
+          exit 1  
+       fi 
+       result=$((num1 / num2)) ;;
     ^) result=$((num1 ** num2)) ;;
     *) echo "Unsupported operator"; exit 1 ;;
 esac
