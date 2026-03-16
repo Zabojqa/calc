@@ -17,6 +17,7 @@ case $op in
        result=$((num1 / num2)) ;;
     ^) result=$((num1 ** num2)) ;;
     %) result=$((num1 % num2)) ;;
+    /) result=$((num1 / num2)) ;;
     *) echo "Unsupported operator"; exit 1 ;;
 esac
 echo "Result: $result"
